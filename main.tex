@@ -1,0 +1,171 @@
+\documentclass[a0,landscape]{a0poster}
+\usepackage{genealogytree}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Paket zum Erzeugen der Spalten
+\usepackage{multicol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Eingabekodierung
+\usepackage[ansinew]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{ae} %wenn Ulaute nicht gehen
+
+%\newcommand{\changefont}[3]{\fontfamily{#1} \fontseries{#2} \fontshape{#3} \selectfont}
+
+\usepackage[ngerman]{babel}
+%\begin{übler Trick um die Orinalüberschrift zu unterdrücken}
+\addto{\captionsngerman}{\renewcommand*{\refname}{}} %Literaturüberschfit unterdrücken
+%\ende{übler Trick}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% für Farbe
+\usepackage{color} 
+\definecolor{darkgreen}{rgb}{0,0.5,0} 
+\definecolor{darkblue}{rgb}{0,0,0.5}
+\definecolor{narzissengelb}{rgb}{0.89, 0.57, 0.12}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Mathepaket
+\usepackage{amsmath} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Ist für Boxen (wie das hier benutzte Ovalbox) zuständig
+\usepackage{fancybox}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Graphikpaket, ermöglicht png, jpg und pdf bilder
+\usepackage{graphicx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Seiteneinstellungen
+\renewcommand\baselinestretch{1.25}
+\parskip=0.5\baselineskip
+
+\parindent0mm %Einrücktiefe der ersten Zeile eines Absatzes
+\topmargin-28pt
+\marginparwidth0mm
+
+%Ränder rechts/links
+%\oddsidemargin-12pt
+\evensidemargin-13pt
+\textwidth1130mm
+\textheight795mm
+\footskip=-28pt
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Eigene Definitionen zur Erleichterung des Satzes
+%\newcommand{\spaltenbreite}{15}   % Spaltenbreite für Bilder
+%\newcommand{\bildbreite}{15cm}    % Einheitliche Bildbreite
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Box- und Spalteneinstellungen
+\setlength{\fboxrule}{0mm} %Definiert die Linienstärke für nachfolgende fbox- und framebox-Befehle
+\setlength{\fboxsep}{5mm} %Abstand zwischen Rahmen und Text bei den /fbox und /framebox Befehlen.
+\setlength{\columnsep}{15mm}     %Spaltenabstand
+\setlength{\columnseprule}{0pt}  %Balken zwischen Spalten {0pt}->keine Balken
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Einheitslänge für picture-Umgebungen
+%\setlength{\unitlength}{1.0cm}
+\unitlength1cm
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Grafikpfad, hier liegen alle Bilder
+%\graphicspath{{images/}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Zaehler fuer lineale. Sie werden gebraucht, wenn das Linealmacro
+% included wird
+%\newcounter{skalax}
+%\newcounter{skalay}
+
+    \usepackage{tikz}
+\usetikzlibrary{trees}
+\usetikzlibrary{shadings}
+
+
+
+\begin{document}
+
+\pagecolor[rgb]{0.89, 0.57,0.12}
+%\changefont{cmr}{bx}{n}
+%\changefont{cmtt}{m}{n}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Kopf, hier funktioniert alles mit 'put'
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\framebox[1145mm]
+{
+  \begin{Bcenter} % centering for boxes
+
+  % Logos einbinden (per Hand plazieren)
+  \begin{picture}(0,0)
+  \end{picture}
+
+  \\[0.01\textheight]
+  \Huge\textsf{\bf Akademischer Stammbaum der Abteilung f\"ur Mathematische Stochastik}
+    %\\[0.005\textheight]
+    \end{Bcenter}
+}  
+
+\vspace*{2cm}
+
+\noindent
+\makebox[\textwidth][l]{%
+  \colorbox{white}{%
+    \parbox{\textwidth}{\phantom{-----------------------------------------}%
+      \vspace{70cm}%
+    }%
+  }%
+}
+\vspace{-70cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Einstellung des Eckenradius' der ovalen Boxen (\Ovalbox)
+%\cornersize*{80mm}
+%
+%
+%\linethickness{0.1mm}
+%\setlength{\fboxrule}{2.25mm}
+%
+\vspace*{-0.018\textheight}
+% 
+%\vfill
+\begin{center}
+ \includegraphics[scale=1]{ancestors.pdf}
+\end{center}
+%\vfill
+
+% \vspace*{-10cm}
+
+\hspace{5cm}
+\parbox[b]{20cm}{
+\begin{tikzpicture}[legend/.style={anchor=west}]
+% 2. Box node
+\node[draw, rectangle, rounded corners, minimum width=2cm, minimum height=1cm] (box) at (0,0) {};
+\node[legend] at (1.4,0) {Genealogie von ...hat promoviert bei...};
+% 1. Solid line
+\draw[line width=1.2pt] (-1,-1.5) -- (1,-1.5);
+\node[legend] at (1.4,-1.5) {Erstbetreuer:in};
+\end{tikzpicture} \vspace{5cm}}\hfill
+\includegraphics[width=30cm]{ufr.png}
+
+\vspace{-2cm}
+
+Datenquelle: The Mathematics Genealogy Project at {\tt https://genealogy.math.ndsu.nodak.edu/}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+% neuer Kasten
+%\Ovalbox
+%{
+
+%}
+
+% neuer Kasten
+
+%\Ovalbox{}%\fbox
+%{
+ 
+%}
+
+\end{document}
